@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_figma_figma__get_metadata",
+      "mcp__plugin_figma_figma__get_screenshot",
+      "Read(//private/tmp/**)",
+      "Bash(curl -s -o figma_home.png \"https://www.figma.com/api/mcp/asset/cbfb81e6-a2f3-4918-b568-d431c3bae8e8\")",
+      "Bash(curl *)",
+      "Bash(python3 -c ' *)",
+      "Bash(wait)",
+      "Bash(npm -v)",
+      "Bash(bash)",
+      "Bash(npm run *)",
+      "Bash(ls node_modules | grep -i -E \"playwright|puppeteer\" ; npm run dev -- --port 5180 > /tmp/vite.log 2>&1 & sleep 2; curl -s http://localhost:5180 -o /dev/null -w \"%{http_code}\\\\n\")",
+      "Bash(npx --yes playwright --version)",
+      "Bash(node /tmp/shot.mjs)",
+      "Bash(npm install *)",
+      "Bash(npx playwright *)",
+      "Bash(node shot.mjs)",
+      "Bash(pkill -f \"vite.*5180\")",
+      "Bash(jobs -l)",
+      "Bash(node shot3.mjs)",
+      "Bash(pkill -f \"vite.*5181\")",
+      "Bash(pkill -f \"vite.*5182\")",
+      "Bash(pkill -f \"vite.*5183\")",
+      "Bash(claude mcp *)",
+      "mcp__plugin_figma_figma__use_figma",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(npm run dev -- --port 5180 > /tmp/vite.log 2>&1 & *)",
+      "Bash(node /tmp/check_cards.mjs)",
+      "Bash(node /tmp/check_avatar_doubled.mjs)"
+    ],
+    "additionalDirectories": [
+      "/tmp",
+      "/private/tmp"
+    ]
+  }
+}

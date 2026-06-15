@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS — socle réutilisable du portfolio
+   Registre "Resonant Stark" : sobriété, whitespace, typographie-architecture.
+   Toute valeur visuelle (couleur, espacement, typo, radius) doit venir d'ici.
+   Pas de valeurs codées en dur dans les composants (cf. CLAUDE.md).
+   ========================================================================== */
+
+@theme {
+  /* --------------------------------------------------------------------
+     1. COULEUR — primitives
+     Palette MONOCHROME : encre quasi-noire sur blanc cassé, + une échelle
+     de gris neutres. Un seul accent (bleu encre désaturé), réservé à
+     l'interaction (cf. règle ci-dessous).
+     Pas de couleurs de marque client ici : c'est l'identité du portfolio.
+     -------------------------------------------------------------------- */
+
+  /* Neutres — du blanc cassé (50) à l'encre quasi-noire (900/950) */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #fafaf8;
+  --color-neutral-100: #f1efed;
+  --color-neutral-200: #e3e0dc;
+  --color-neutral-300: #cbc7c1;
+  --color-neutral-400: #a8a39c;
+  --color-neutral-500: #86807a;
+  --color-neutral-600: #635e58;
+  --color-neutral-700: #46413c;
+  --color-neutral-800: #2d2a27;
+  --color-neutral-900: #1a1a1a;
+  --color-neutral-950: #0f0e0d;
+
+  /* Accent — duotone bleu cobalt / orange, réservé aux grands gestes
+     graphiques (titre géant, motif de tokens, CTA principal) et à
+     l'interaction (hover, focus, liens). Le corps de texte reste en
+     encre/gris pour l'AA. -hover/-subtle sont des dérivés du bleu. */
+  --color-accent: #011ff0;
+  --color-accent-hover: #0117b4;
+  --color-accent-subtle: #e1e4fd;
+  --color-accent-subtle-hover: #c7cdfb;
+  --color-accent-2: #fe8102;
+
+  /* Quadrillage "papier millimétré" du fond de hero. */
+  --color-grid: #ecedf3;
+
+  /* Statuts (usage minimal : badges "Design System" / "Refonte", erreurs de formulaire) */
+  --color-success-500: #4f7a52;
+  --color-critical-500: #b3402f;
+
+  /* --------------------------------------------------------------------
+     2. COULEUR — tokens sémantiques
+     Ce sont ces noms-là qu'on utilise dans les composants
+     (ex: bg-bg-default, text-text-secondary, border-border-default).
+     -------------------------------------------------------------------- */
+
+  /* Fonds */
+  --color-bg-default: var(--color-neutral-50);
+  --color-bg-subtle: var(--color-neutral-100);
+  --color-bg-muted: var(--color-neutral-200);
+  /* Fond très légèrement teinté de bleu (dérivé de l'accent), pour séparer en
+     douceur la section Projets du hero sans rupture de contraste. */
+  --color-bg-surface-tint: #f2f4fe;
+  --color-bg-invert: var(--color-neutral-900);
+  --color-bg-accent: var(--color-accent);
+  --color-bg-accent-hover: var(--color-accent-hover);
+  --color-bg-accent-subtle: var(--color-accent-subtle);
+  --color-bg-accent-subtle-hover: var(--color-accent-subtle-hover);
+
+  /* Texte */
+  --color-text-primary: #333333;
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-muted: var(--color-neutral-400);
+  --color-text-invert: var(--color-neutral-50);
+  --color-text-accent: var(--color-accent);
+  --color-text-accent-hover: var(--color-accent-hover);
+  --color-text-on-accent: var(--color-neutral-50);
+  --color-text-critical: var(--color-critical-500);
+  --color-text-success: var(--color-success-500);
+
+  /* Bordures & séparateurs */
+  --color-border-default: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-400);
+  --color-border-invert: var(--color-neutral-800);
+  --color-border-accent: var(--color-accent);
+
+  /* Second accent — duotone, usage strictement décoratif (contour du
+     titre géant, motif de tokens). Jamais sur du texte lisible. */
+  --color-bg-accent-2: var(--color-accent-2);
+  --color-text-accent-2: var(--color-accent-2);
+
+  /* Focus (WCAG 2.2 AA — anneau visible, jamais retiré) */
+  --color-focus-ring: var(--color-accent);
+
+  /* --------------------------------------------------------------------
+     3. TYPOGRAPHIE — l'architecture de la page
+     Une seule famille variable, hiérarchie par taille/poids/tracking.
+     Échelle fluide (clamp) : pas de media queries dédiées à la typo.
+     -------------------------------------------------------------------- */
+
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+
+  /* Display géant uniquement : titre-signature "William JI" du hero. */
+  --font-display: "Clash Display", "Inter Variable", "Inter", sans-serif;
+
+  /* Display : titre hero — la plus grande échelle, signature de la page */
+  --text-display: clamp(2.75rem, 2rem + 4vw, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+
+  /* Display géant : mot-signature dédoublé/outline du hero (décoratif,
+     aria-hidden — l'info reste portée par le texte lisible à côté). */
+  --text-display-giant: clamp(1.75rem, 0.85rem + 5vw, 5rem);
+  --text-display-giant--line-height: 0.95;
+  --text-display-giant--letter-spacing: -0.02em;
+  --text-display-giant--font-weight: 700;
+
+  /* Titres de section */
+  --text-h1: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h1--font-weight: 600;
+
+  --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--font-weight: 600;
+
+  /* Corps de texte — confort de lecture : ~18px de base, ~20px pour le
+     grand corps/intro, légèrement réduits sur mobile. */
+  --text-body-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-body--line-height: 1.6;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.5;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.01em;
+
+  /* --------------------------------------------------------------------
+     4. ESPACEMENT — grille 4px, nommage sémantique space.NNN
+     100 = 0.25rem (4px) → multiples de "100" lisibles et prévisibles.
+     -------------------------------------------------------------------- */
+
+  /* Pas du quadrillage de fond (.bg-grid-paper) ET unité de base de
+     l'espacement du hero : marges, gaps et positions du hero sont des
+     multiples de --grid-size pour que le contenu se cale sur les lignes
+     du quadrillage. Réduit sur mobile (cf. @layer base) — maille plus
+     fine pour un alignement toujours visible sur petit écran. */
+  --grid-size: 2rem; /* 32px */
+
+  /* Décalage du calque dédoublé orange (titre + portrait), même ampleur que
+     l'effet du titre "William JI" pour rester cohérent entre les deux. */
+  --avatar-offset: 0.5rem; /* 8px, == gap-200 == décalage du titre */
+
+  --spacing-100: 0.25rem; /* 4px  */
+  --spacing-200: 0.5rem; /* 8px  */
+  --spacing-300: 0.75rem; /* 12px */
+  --spacing-400: 1rem; /* 16px */
+  --spacing-600: 1.5rem; /* 24px */
+  --spacing-800: 2rem; /* 32px */
+  --spacing-1200: 3rem; /* 48px */
+  --spacing-1600: 4rem; /* 64px */
+  --spacing-2400: 6rem; /* 96px */
+  --spacing-3200: 8rem; /* 128px */
+
+  /* --------------------------------------------------------------------
+     5. RAYONS — peu de valeurs, usage cohérent
+     -------------------------------------------------------------------- */
+
+  --radius-sm: 0.25rem; /* contrôles fins (inputs, badges) */
+  --radius-md: 0.5rem; /* cards, boutons */
+  --radius-lg: 1rem; /* sections, images */
+
+  /* --------------------------------------------------------------------
+     6. OMBRES — discrètes, jamais "dopamine"
+     -------------------------------------------------------------------- */
+
+  --shadow-card: 0 1px 2px rgba(18, 17, 16, 0.04), 0 8px 24px rgba(18, 17, 16, 0.04);
+
+  /* --------------------------------------------------------------------
+     7. MOUVEMENT — micro-interactions discrètes
+     -------------------------------------------------------------------- */
+
+  --ease-default: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-default: 200ms;
+}
+
+/* ==========================================================================
+   COMPOSANTS — motifs réutilisables
+   ========================================================================== */
+
+@layer components {
+  /* Grille technique "papier millimétré" : repère visuel discret en fond de
+     hero, jamais assez marquée pour gêner la lecture du texte par-dessus. */
+  .bg-grid-paper {
+    background-image:
+      linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    /* Même origine (0 0) que le padding du conteneur de contenu (multiple
+       de --grid-size) : les lignes tombent pile sous les bords du texte. */
+    background-position: 0 0;
+  }
+
+  /* Indicateur de scroll du hero : un petit segment qui descend en boucle
+     dans son rail, en suggérant le mouvement vers le contenu suivant. */
+  .scroll-cue-dot {
+    animation: scroll-cue 2.4s var(--ease-default) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-cue-dot {
+      animation: none;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   CV — page A4 imprimable (/cv)
+   Aperçu écran = dimensions A4 (210 × 297mm) avec marges ; à l'impression,
+   @page reprend les mêmes marges et masque le chrome écran (.cv-no-print).
+   ========================================================================== */
+@layer components {
+  .cv-page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 14mm 16mm;
+  }
+
+  .cv-page,
+  .cv-page * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: var(--color-bg-default);
+  }
+
+  .cv-no-print {
+    display: none !important;
+  }
+
+  .cv-page {
+    width: auto;
+    min-height: auto;
+    margin: 0 !important;
+    padding: 14mm 16mm !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ==========================================================================
+   BASE — réglages globaux d'accessibilité et de lisibilité
+   ========================================================================== */
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* Maille plus fine sous 640px : le quadrillage et l'espacement du hero
+     restent visibles et alignés sans espaces démesurés sur petit écran. */
+  @media (max-width: 39.999rem) {
+    :root {
+      --grid-size: 1rem; /* 16px */
+      --avatar-offset: 0.25rem; /* 4px, décalage réduit sur petit écran */
+    }
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-bg-default);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Anneau de focus visible, cohérent sur tous les éléments interactifs.
+     Ne jamais faire `outline: none` sans remplacement. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Respecte les préférences de mouvement réduit */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
