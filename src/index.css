@@ -264,6 +264,25 @@
   }
 }
 
+/* ==========================================================================
+   Portfolio PDF teaser — document A4 multi-pages imprimable (/portfolio-pdf)
+   Même principe que .cv-page, mais une page = une section, avec saut de
+   page maîtrisé entre chacune (pas de coupure au milieu d'un projet).
+   ========================================================================== */
+@layer components {
+  .pdf-page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 18mm 16mm;
+  }
+
+  .pdf-page,
+  .pdf-page * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
 @media print {
   @page {
     size: A4;
@@ -274,7 +293,8 @@
     background: var(--color-bg-default);
   }
 
-  .cv-no-print {
+  .cv-no-print,
+  .pdf-no-print {
     display: none !important;
   }
 
@@ -284,6 +304,19 @@
     margin: 0 !important;
     padding: 14mm 16mm !important;
     box-shadow: none !important;
+  }
+
+  .pdf-page {
+    width: auto;
+    min-height: 297mm;
+    margin: 0 !important;
+    padding: 18mm 16mm !important;
+    box-shadow: none !important;
+    break-after: page;
+  }
+
+  .pdf-page:last-child {
+    break-after: auto;
   }
 }
 
